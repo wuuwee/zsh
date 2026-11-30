@@ -1,87 +1,87 @@
-# Powerful but minimal zsh configuration
-# Author: Radley E. Sidwell-Lewis
-# GitHub: https://www.github.com/radleylewis/zsh
+# 强大而精简的 zsh 配置
+# 作者：Radley E. Sidwell-Lewis
+# GitHub：https://www.github.com/radleylewis/zsh
 #
-# Uses:
-#   Plugins:      fast-syntax-highlighting, zsh-autosuggestions,
-#                 zsh-history-substring-search, zsh-vi-mode
-#   Prompt:       starship
-#   Navigation:   zoxide, fzf, fd
-#   CLI tools:    eza, bat, nvim, ripgrep
+# 使用：
+#   插件：       fast-syntax-highlighting、zsh-autosuggestions、
+#                zsh-transient-prompt
+#   提示符：     starship
+#   目录跳转：   zoxide、fzf、fd
+#   命令行工具： eza、bat、nvim、ripgrep
 
 # =========================================================
-# History
+# 历史记录
 # =========================================================
 
 HISTFILE="$XDG_STATE_HOME/zsh/history"
 HISTSIZE=100000
 SAVEHIST=100000
 
-setopt SHARE_HISTORY  # implies appending, so APPEND_HISTORY isn't needed
+setopt SHARE_HISTORY         # 各会话实时共享历史（隐含追加写入，无需 APPEND_HISTORY）
 setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 setopt HIST_EXPIRE_DUPS_FIRST
 setopt HIST_FIND_NO_DUPS
-setopt HIST_VERIFY         # show !!/!$ expansions for review instead of running them immediately
-setopt HIST_REDUCE_BLANKS  # strip superfluous whitespace before saving
-setopt EXTENDED_HISTORY    # record timestamp + duration (see: history -i)
+setopt HIST_VERIFY           # 先展示 !!/!$ 的展开结果供确认，而不是立即执行
+setopt HIST_REDUCE_BLANKS    # 保存前去除多余空白
+setopt EXTENDED_HISTORY      # 记录时间戳和执行时长（参见：history -i）
 
 # =========================================================
-# Shell behaviour
+# Shell 行为
 # =========================================================
 
 setopt AUTOCD
 setopt NOBEEP
-setopt NUMERIC_GLOB_SORT  # sort file10 after file9, not after file1
+setopt NUMERIC_GLOB_SORT     # file10 排在 file9 之后，而不是 file1 之后
 
-# GPG pinentry needs the current tty (interactive shells only, so it lives here not .zshenv)
+# GPG pinentry 需要当前 tty（仅交互式 shell 需要，故放在这里而非 .zshenv）
 export GPG_TTY=$TTY
 
 # =========================================================
-# Completion
+# 补全
 # =========================================================
 
-# Load completion system
+# 加载补全系统
 autoload -Uz compinit
 
-# Initialize completion with cached metadata file
-# (dir must exist, otherwise the dump is never written and compinit rescans every startup)
+# 使用缓存的元数据文件初始化补全
+# （目录必须存在，否则永远不会写入缓存，compinit 每次启动都要重新扫描）
 [[ -d "$XDG_CACHE_HOME/zsh" ]] || mkdir -p "$XDG_CACHE_HOME/zsh"
 compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
 
-# Include dotfiles in completion without having to type the leading "."
+# 让补全包含点文件，无需输入开头的 "."
 _comp_options+=(globdots)
 
-# Enable interactive completion menu selection
+# 启用交互式补全菜单选择
 zstyle ':completion:*' menu select
 
-# Make completion case-insensitive
-# Example: "doc" can complete to "Documents"
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'  # lowercase input matches upper and lower
+# 补全不区分大小写
+# 例如："doc" 可以补全为 "Documents"
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'  # 小写输入同时匹配大写和小写
 
-# Colour completion lists like ls (falls back to zsh's default colours when LS_COLORS is unset)
+# 补全列表按 ls 的方式着色（未设置 LS_COLORS 时回退到 zsh 默认颜色）
 zstyle ':completion:*' list-colors "${(@s.:.)LS_COLORS}"
 
 # =========================================================
-# Smart directory navigation
+# 智能目录跳转
 # =========================================================
 
-# (lf reads ~/.config/lf/icons itself, so no LF_ICONS export is needed)
+# （lf 自己会读取 ~/.config/lf/icons，因此无需导出 LF_ICONS）
 
-# Initialize zoxide (must come after compinit so its `z` completions get registered)
+# 初始化 zoxide（必须放在 compinit 之后，它的 `z` 补全才能注册）
 eval "$(zoxide init zsh)"
 
 # =========================================================
-# Fuzzy finder
+# 模糊搜索
 # =========================================================
 
-# macOS / Homebrew (Apple Silicon)
+# macOS / Homebrew（Apple Silicon）
 if [[ -f /opt/homebrew/opt/fzf/shell/key-bindings.zsh ]]; then
   source /opt/homebrew/opt/fzf/shell/key-bindings.zsh
   source /opt/homebrew/opt/fzf/shell/completion.zsh
 fi
 
-# macOS / Homebrew (Intel)
+# macOS / Homebrew（Intel）
 if [[ -f /usr/local/opt/fzf/shell/key-bindings.zsh ]]; then
   source /usr/local/opt/fzf/shell/key-bindings.zsh
   source /usr/local/opt/fzf/shell/completion.zsh
@@ -99,35 +99,35 @@ if [[ -f /usr/share/doc/fzf/examples/key-bindings.zsh ]]; then
   source /usr/share/doc/fzf/examples/completion.zsh
 fi
 
-# Local Git-cloned fzf
+# 本地 git 克隆的 fzf
 if [[ -f "$HOME/.fzf/shell/key-bindings.zsh" ]]; then
   source "$HOME/.fzf/shell/key-bindings.zsh"
   source "$HOME/.fzf/shell/completion.zsh"
 fi
 
 # =========================================================
-# Modular Config Files
+# 模块化配置文件
 # =========================================================
 
-# Prompt/theme (before plugins so that starship's PROMPT is set when
-# zsh-transient-prompt captures it, and before fsh wraps its widgets)
+# 提示符/主题（放在插件之前：先让 starship 设置好 PROMPT，
+# zsh-transient-prompt 才能在加载时捕获它，fsh 也才能正确包装其 widget）
 source "$ZDOTDIR/prompt.zsh"
 
-# fzf configuration
+# fzf 配置
 source "$ZDOTDIR/fzf.zsh"
 
-# Aliases
+# 别名
 source "$ZDOTDIR/aliases.zsh"
 
-# Plugins and plugin manager
+# 插件与插件管理器
 source "$ZDOTDIR/plugins.zsh"
 
-# Custom keybindings (after plugins so plugin widgets are defined)
+# 自定义键绑定（放在插件之后，插件的 widget 此时已定义）
 source "$ZDOTDIR/bindings.zsh"
 
 
 # =========================================================
-# User Custom Configurations
+# 用户自定义配置
 # =========================================================
 
 if [[ -f "$ZDOTDIR/local.zsh" ]]; then

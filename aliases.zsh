@@ -1,43 +1,43 @@
-# Better ls
+# 更好的 ls
 alias ls='eza --icons auto'
 
-# Detailed listing
+# 详细列表
 alias ll='eza -lh --icons --git'
 
-# Detailed listing including hidden files
+# 详细列表（含隐藏文件）
 alias la='eza -lah --icons auto --git'
 
-# Tree view
+# 树状视图
 alias tree='eza --tree --icons auto'
 
-# Reuse ls completions for eza (avoids defining a separate completion function)
+# eza 复用 ls 的补全（避免单独定义补全函数）
 compdef eza=ls
 
-# Better cat
+# 更好的 cat
 alias cat='bat'
 
 # =========================================================
-# Night light
+# 夜间滤光
 # =========================================================
 
 alias night='gammastep -O 2500 &'
 alias day='pkill gammastep'
 
 # =========================================================
-# Core utilities
+# 核心工具
 # =========================================================
 
-alias grep='grep --color=auto'  # not aliased to rg: its flags differ (e.g. rg -r is --replace)
+alias grep='grep --color=auto'  # 不别名到 rg：两者参数含义不同（如 rg -r 是 --replace）
 alias diff='diff --color=auto'
 alias df='df -h'
 
 # =========================================================
-# Navigation
+# 目录导航
 # =========================================================
 
-alias -- -='cd -'  # -- prevents - being parsed as a flag; cd - jumps to previous directory
+alias -- -='cd -'  # -- 防止 - 被解析为选项；cd - 跳回上一个目录
 
-lf() { # zsh follow lf navigation
+lf() { # 让 zsh 跟随 lf 文件管理器的目录跳转
     local tmp dir
     tmp=$(mktemp)
     command lf -last-dir-path="$tmp" "$@"
@@ -49,7 +49,7 @@ lf() { # zsh follow lf navigation
 }
 
 # =========================================================
-# Editor
+# 编辑器
 # =========================================================
 
 alias vim='nvim'
@@ -58,12 +58,12 @@ alias vim='nvim'
 # Git
 # =========================================================
 
-alias glog='PAGER="less -F -X" git log'                              # -F quit if one screen, -X no clear on exit
+alias glog='PAGER="less -F -X" git log'                              # -F 一屏内直接输出不分页，-X 退出时不清屏
 alias gadog='PAGER="less -F -X" git log --all --decorate --oneline --graph'
 alias dotfiles='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 
 # =========================================================
-# Video
+# 视频
 # =========================================================
 
 alias stream='mpv av://v4l2:/dev/video4 --fullscreen --demuxer-lavf-o=input_format=mjpeg,framerate=30 --profile=low-latency --untimed'

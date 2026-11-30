@@ -1,5 +1,5 @@
 # =========================================================
-# Plugins
+# 插件
 # =========================================================
 
 ZPLUGINDIR="${ZDOTDIR:-$HOME/.config/zsh}/plugins"
@@ -8,9 +8,9 @@ _zplugin_load() {
   local plugin_path="${ZPLUGINDIR}/${2}"
   if [[ ! -d "$plugin_path" ]]; then
     mkdir -p "$ZPLUGINDIR"
-    echo "Installing ${2}..."
+    echo "正在安装 ${2}..."
     git clone --depth=1 "https://github.com/${1}/${2}" "$plugin_path" \
-      || { echo "ERROR: failed to install ${2}" >&2; return 1; }
+      || { echo "错误：安装 ${2} 失败" >&2; return 1; }
   fi
   source "${plugin_path}/${2}.plugin.zsh"
 }
@@ -18,13 +18,13 @@ _zplugin_load() {
 zplugin-update() {
   local dir
   for dir in "${ZPLUGINDIR}"/*/; do
-    echo "Updating ${dir:t}..."
+    echo "正在更新 ${dir:t}..."
     git -C "$dir" pull --ff-only
   done
 }
 
-# Suggest from history first, then fall back to tab completion (e.g. folders you've
-# never cd'd into). Must be set before the plugin loads.
+# 自动建议策略：优先来自历史记录，其次退回到 tab 补全
+# （例如从未 cd 过的目录）。必须在插件加载之前设置。
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 _zplugin_load zsh-users zsh-autosuggestions
 # olets/zsh-transient-prompt：插件文件名是 transient-prompt.plugin.zsh（无 zsh- 前缀），

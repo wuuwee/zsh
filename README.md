@@ -1,3 +1,5 @@
+English | [简体中文](README.zh-CN.md)
+
 # zsh
 
 Powerful but tastefully minimal zsh configuration.
