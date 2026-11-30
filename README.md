@@ -35,7 +35,7 @@ brew install zsh neovim eza bat fd fzf zoxide starship ripgrep
 **1. Clone the repo**
 
 ```sh
-git clone https://github.com/radleylewis/zsh ~/.config/zsh
+git clone https://github.com/wuuwee/zsh ~/.config/zsh
 ```
 
 **2. Point zsh at the config directory**
@@ -79,8 +79,7 @@ Managed without a third-party plugin manager. Plugins are cloned into `$ZDOTDIR/
 |--------|---------|
 | [fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting) | Syntax highlighting |
 | [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) | Fish-style inline suggestions |
-| [zsh-history-substring-search](https://github.com/zsh-users/zsh-history-substring-search) | Up/down arrow history filtering |
-| [zsh-vi-mode](https://github.com/jeffreytse/zsh-vi-mode) | Vi keybindings |
+| [zsh-transient-prompt](https://github.com/olets/zsh-transient-prompt) | Transient prompt (see below) |
 
 To update all plugins:
 
@@ -94,16 +93,16 @@ zplugin-update
 
 | Key | Action |
 |-----|--------|
-| `Ctrl+R` | Fuzzy history search (insert and normal mode) |
+| `Ctrl+R` | Fuzzy history search |
 | `Ctrl+T` | Fuzzy file search including hidden files, inserts path (fzf + fd) |
 | `Ctrl+F` | Fuzzy file search excluding hidden files, inserts path (fzf + fd) |
 | `Alt+C` | Fuzzy-find a directory and `cd` into it |
 | `**` + `Tab` | fzf completion for paths/args, e.g. `nvim **<Tab>`, `kill **<Tab>` |
-| `↑` / `↓` | History search matching what you've typed so far (anywhere in the command) |
+| `↑` / `↓` | History search matching what you've typed so far (prefix, from the start of the line); on an empty line, steps through history |
 
-### Line editing (insert mode)
+### Line editing
 
-These work while typing, without leaving insert mode.
+These work while typing.
 
 | Key | Action |
 |-----|--------|
@@ -112,7 +111,7 @@ These work while typing, without leaving insert mode.
 | `Ctrl+W` | Delete the word before the cursor |
 | `Ctrl+K` | Delete from cursor to end of line |
 | `Ctrl+Y` | Paste the last thing deleted with `Ctrl+W` / `Ctrl+K` |
-| `Ctrl+U` | **Undo** (zsh-vi-mode remaps this; it is *not* "delete line" like in bash) |
+| `Ctrl+U` | Delete the entire line |
 | `Ctrl+_` | Undo |
 | `Ctrl+P` / `Ctrl+N` | Previous / next history entry |
 | `Ctrl+L` | Clear the screen |
@@ -130,27 +129,9 @@ These work while typing, without leaving insert mode.
 | `Ctrl+→` | Accept just the next word of the suggestion |
 | `Ctrl+\` | Toggle autosuggestions on/off (handy for screen recordings) |
 
-### Vi mode ([zsh-vi-mode](https://github.com/jeffreytse/zsh-vi-mode))
+### Transient prompt ([zsh-transient-prompt](https://github.com/olets/zsh-transient-prompt))
 
-The shell starts in insert mode. The cursor is a beam in insert mode and a block in normal/visual mode.
-
-| Key | Mode | Action |
-|-----|------|--------|
-| `Esc` | insert | Switch to normal mode |
-| `i` `a` `I` `A` `o` `O` | normal | Enter insert mode (standard vim semantics) |
-| `v` / `V` | normal | Visual / visual-line mode |
-| `vv` | normal | Edit the current command in `$EDITOR` (nvim) |
-| `k` / `j` | normal | Previous / next history entry |
-| `/` | normal | Search history backwards |
-| `p` / `P` | normal | Paste after / before cursor |
-| `gp` / `gP` | normal | Paste from system clipboard after / before cursor |
-| `Ctrl+A` / `Ctrl+X` | normal | Increment / decrement number (or toggle `true`/`false`) under cursor |
-| `gx` | normal | Open URL / file under cursor |
-| `.` | normal | Repeat last change |
-| `y` `d` `c` | visual | Yank / delete / change selection |
-| `U` / `u` / `~` | visual | Upper / lower / swap case |
-
-All other standard vim motions and operators (`w`, `b`, `e`, `0`, `$`, `f`, `t`, `dw`, `ciw`, `dd`, `u`, …) work as expected.
+Executed command lines collapse to a single `❯` (green/red depending on whether the command succeeded). Only the line you are currently typing shows the full prompt (directory, git status, language versions, …), so scrolling back through terminal output stays uncluttered.
 
 ## Aliases
 
