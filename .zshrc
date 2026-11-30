@@ -109,20 +109,21 @@ fi
 # Modular Config Files
 # =========================================================
 
+# Prompt/theme (before plugins so that starship's PROMPT is set when
+# zsh-transient-prompt captures it, and before fsh wraps its widgets)
+source "$ZDOTDIR/prompt.zsh"
+
 # fzf configuration
 source "$ZDOTDIR/fzf.zsh"
 
 # Aliases
 source "$ZDOTDIR/aliases.zsh"
 
-# Custom keybindings
-source "$ZDOTDIR/bindings.zsh"
-
 # Plugins and plugin manager
 source "$ZDOTDIR/plugins.zsh"
 
-# Prompt/theme
-source "$ZDOTDIR/prompt.zsh"
+# Custom keybindings (after plugins so plugin widgets are defined)
+source "$ZDOTDIR/bindings.zsh"
 
 
 # =========================================================
@@ -132,3 +133,6 @@ source "$ZDOTDIR/prompt.zsh"
 if [[ -f "$ZDOTDIR/local.zsh" ]]; then
   source "$ZDOTDIR/local.zsh"
 fi
+
+# mise
+eval "$(mise activate zsh)"

@@ -27,7 +27,7 @@ zplugin-update() {
 # never cd'd into). Must be set before the plugin loads.
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 _zplugin_load zsh-users zsh-autosuggestions
-_zplugin_load jeffreytse zsh-vi-mode
+# olets/zsh-transient-prompt：插件文件名是 transient-prompt.plugin.zsh（无 zsh- 前缀），
+# 不符合 _zplugin_load 的命名约定，单独 source
+source "${ZPLUGINDIR}/zsh-transient-prompt/transient-prompt.plugin.zsh"
 _zplugin_load zdharma-continuum fast-syntax-highlighting
-# must load after the syntax highlighter (per zsh-history-substring-search docs)
-_zplugin_load zsh-users zsh-history-substring-search

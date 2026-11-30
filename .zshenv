@@ -9,8 +9,8 @@ export XDG_STATE_HOME="$HOME/.local/state"
 
 # ---------- Editor ----------
 # Default editor used by git, crontab, etc.
-export EDITOR="nvim"
-export VISUAL="nvim"
+export EDITOR="nano"
+export VISUAL="nano"
 
 # ---------- Pager ----------
 # col -bx strips man's backspace formatting; MANROFFOPT=-c avoids ANSI escapes bat can't parse
@@ -24,6 +24,7 @@ fi
 
 # ---------- Starship ----------
 export STARSHIP_CONFIG="$ZDOTDIR/starship.toml"
+# export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
 
 # ---------- PATH ----------
 # Keep PATH entries unique (nested shells would otherwise prepend duplicates)

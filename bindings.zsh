@@ -1,39 +1,29 @@
 # =========================================================
 # Keybindings
 # =========================================================
+# Note: this file is sourced AFTER plugins.zsh so that plugin
+# widgets (e.g. autosuggest-toggle, fzf-history-widget) exist.
 
-# Cursor shape per vi mode
-ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BEAM
-ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
-ZVM_VISUAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
+# Ctrl+Right -> move forward one word (^[[1;5C is the terminal escape code)
+bindkey '^[[1;5C' forward-word
 
-# Disable command mode line highlight
-ZVM_VI_HIGHLIGHT_BACKGROUND=none
-ZVM_VI_HIGHLIGHT_FOREGROUND=none
-ZVM_VI_HIGHLIGHT_EXTRASTYLE=none
+# Ctrl+Left -> move backward one word (^[[1;5D is the terminal escape code)
+bindkey '^[[1;5D' backward-word
 
-# zsh-vi-mode resets all bindings on init, so custom bindings
-# must be registered via this hook to survive.
-zvm_after_init() {
-  # Ctrl+Right -> move forward one word (^[[1;5C is the terminal escape code)
-  bindkey '^[[1;5C' forward-word
+# Ctrl+F -> fzf file picker (no hidden files)
+bindkey '^F' _fzf_file_no_hidden
 
-  # Ctrl+Left -> move backward one word (^[[1;5D is the terminal escape code)
-  bindkey '^[[1;5D' backward-word
+# Ctrl+\ -> toggle autosuggestions (useful for screen recordings)
+bindkey '^\' autosuggest-toggle
 
-  # Ctrl+F -> fzf file picker (no hidden files)
-  bindkey '^F' _fzf_file_no_hidden
-
-  # Ctrl+\ -> toggle autosuggestions (useful for screen recordings)
-  bindkey '^\' autosuggest-toggle
-
-  # Up/Down -> history search by substring (^[[A/^[[B are up/down arrow escape codes)
-  bindkey '^[[A' history-substring-search-up
-  bindkey '^[[B' history-substring-search-down
-
-  # Only overwrite Ctrl+R if fzf is installed and its widgets are loaded
-  if zle -l | grep -q fzf-history-widget; then
-    # Bind fzf specifically to the vi-insert mode (-M viins)
-    bindkey -M viins '^R' fzf-history-widget
-  fi
-}
+# Ctrl+R -> fzf history search
+# Up/Down -> prefix history search when the line is non-empty,
+# otherwise step through history line by line
+if zle -l | grep -q fzf-history-widget; then
+  bindkey '^R' fzf-history-widget
+fi
+# Up/Down -> prefix history search (closest builtin to the removed
+# history-substring-search plugin; with an empty line it just steps
+# through history)
+bindkey '^[[A' history-beginning-search-backward
+bindkey '^[[B' history-beginning-search-forward

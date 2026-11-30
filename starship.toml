@@ -2,7 +2,7 @@
 
 add_newline = false
 
-format = "$directory$os$git_branch$git_status$nodejs$rust$golang$php $character"
+format = "$directory$os$git_branch$git_status$nodejs$rust$golang$php$line_break$character"
 
 [os]
 disabled = false
@@ -12,7 +12,7 @@ format = "[$symbol](#blue) "
 Ubuntu  = "󰕈"
 Artix   = "󰣇"
 Arch    = "󰣇"
-CachyOS = "󰣇"
+CachyOS = ""
 Macos   = ""
 
 [directory]
